@@ -1,0 +1,128 @@
+%PDF-1.4
+1 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+
+2 0 obj
+<<
+/Type /Pages
+/Kids [3 0 R]
+/Count 1
+>>
+endobj
+
+3 0 obj
+<<
+/Type /Page
+/Parent 2 0 R
+/MediaBox [0 0 612 792]
+/Contents 4 0 R
+/Resources <<
+/Font <<
+/F1 5 0 R
+>>
+>>
+>>
+endobj
+
+4 0 obj
+<<
+/Length 1200
+>>
+stream
+BT
+/F1 18 Tf
+100 700 Td
+(Google Drive Upload Process Document) Tj
+0 -20 Td
+(Report Organization Rules) Tj
+0 -40 Td
+/F1 12 Tf
+(FOLDER ORGANIZATION RULES:) Tj
+0 -20 Td
+(1. Reports with date in filename:) Tj
+0 -15 Td
+(   - Go to /Reports/YYYY/MM/ folder) Tj
+0 -15 Td
+(   - Example: sales_report_2024-09-16.pdf → /Reports/2024/09/) Tj
+0 -20 Td
+(2. Charts and visualizations:) Tj
+0 -15 Td
+(   - Go to /Charts/ folder) Tj
+0 -15 Td
+(   - Include date prefix in filename) Tj
+0 -15 Td
+(   - Supported formats: PNG, JPG, GIF) Tj
+0 -20 Td
+(3. PDF documents:) Tj
+0 -15 Td
+(   - Go to /Documents/ folder) Tj
+0 -15 Td
+(   - Maintain original filename) Tj
+0 -15 Td
+(   - Create monthly subfolders if needed) Tj
+0 -20 Td
+(4. Python source files:) Tj
+0 -15 Td
+(   - Go to /Source/ folder) Tj
+0 -15 Td
+(   - Include creation date in folder structure) Tj
+0 -20 Td
+(5. Default rule:) Tj
+0 -15 Td
+(   - Any unmatched files go to /Reports/ folder) Tj
+0 -30 Td
+(UPLOAD PRIORITIES:) Tj
+0 -20 Td
+(1. High priority: PDF reports with dates) Tj
+0 -15 Td
+(2. Medium priority: Charts and visualizations) Tj
+0 -15 Td
+(3. Low priority: Source files and other documents) Tj
+0 -30 Td
+(NAMING CONVENTIONS:) Tj
+0 -20 Td
+(- Use YYYY-MM-DD format for dates) Tj
+0 -15 Td
+(- Include report type in filename) Tj
+0 -15 Td
+(- Avoid special characters in filenames) Tj
+0 -30 Td
+(FOLDER CREATION:) Tj
+0 -20 Td
+(- Create folders automatically if they don't exist) Tj
+0 -15 Td
+(- Maintain hierarchy: Year → Month → Day (if applicable)) Tj
+0 -15 Td
+(- Use consistent naming across all folders) Tj
+ET
+endstream
+endobj
+
+5 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+endobj
+
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000254 00000 n 
+0000001500 00000 n 
+trailer
+<<
+/Size 6
+/Root 1 0 R
+>>
+startxref
+1570
+%%EOF

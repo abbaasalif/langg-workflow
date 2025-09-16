@@ -1,0 +1,17 @@
+{
+  "process_document_path": "data/process_document.pdf",
+  "reports_directory": "data/reports",
+  "credentials_path": "config/credentials.json",
+  "token_path": "tokens/token.pickle",
+  "log_file": "workflow_log.json",
+  "google_drive": {
+    "root_folder": "LangGraph Reports",
+    "backup_enabled": true,
+    "overwrite_existing": false
+  },
+  "upload_settings": {
+    "max_file_size_mb": 100,
+    "allowed_extensions": [".pdf", ".png", ".jpg", ".jpeg", ".gif", ".py", ".ipynb", ".txt"],
+    "retry_attempts": 3
+  }
+}

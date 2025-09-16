@@ -1,0 +1,10 @@
+SALES REPORT - September 16, 2024
+
+Total Sales: $125,000
+Growth: +15% vs previous month
+Top Products:
+- Product A: $45,000
+- Product B: $38,000
+- Product C: $42,000
+
+This is a mockup sales report for testing the LangGraph workflow.

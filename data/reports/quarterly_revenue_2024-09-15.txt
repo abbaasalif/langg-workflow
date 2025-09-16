@@ -1,0 +1,12 @@
+QUARTERLY REVENUE REPORT - Q3 2024
+
+Q3 Revenue: $2.5M
+Q2 Revenue: $2.2M
+Growth: +13.6%
+
+Breakdown by Month:
+- July: $800K
+- August: $850K
+- September: $850K
+
+This is a mockup quarterly report for testing the LangGraph workflow.
