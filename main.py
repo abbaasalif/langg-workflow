@@ -1,5 +1,5 @@
 """
-Main entry point for the LangGraph Google Drive Upload Workflow
+Main entry point for the LLM Planner Agent Google Drive Upload Workflow
 """
 import os
 import sys
@@ -7,49 +7,69 @@ from typing import Dict, Any
 from langgraph.graph import StateGraph, END
 
 from workflow.state import WorkflowState
-from workflow.nodes import (
-    document_parser_node,
-    report_analyzer_node,
-    upload_planner_node,
-    gdrive_authenticator_node,
-    folder_manager_node,
-    file_uploader_node,
-    upload_validator_node
-)
+from workflow.planner_agent import PlannerAgent
 from workflow.utils import load_config, validate_environment, print_workflow_status, save_workflow_log
 
 
+def planner_agent_node(state: WorkflowState) -> Dict[str, Any]:
+    """LLM Planner Agent node that executes the complete workflow"""
+    print("🧠 LLM Planner Agent executing workflow...")
+    
+    try:
+        # Create planner agent
+        planner = PlannerAgent()
+        
+        # Execute workflow
+        result = planner.execute_workflow(
+            state["process_document_path"],
+            state["reports_directory"]
+        )
+        
+        if result["success"]:
+            print("✅ LLM Planner Agent completed workflow successfully")
+            return {
+                "current_step": "completed",
+                "planner_result": result,
+                "upload_summary": result.get("summary", {}),
+                "errors": [],
+                "warnings": []
+            }
+        else:
+            error_msg = f"LLM Planner Agent failed: {result.get('error', 'Unknown error')}"
+            print(f"❌ {error_msg}")
+            return {
+                "current_step": "error",
+                "errors": [error_msg],
+                "planner_result": result
+            }
+            
+    except Exception as e:
+        error_msg = f"LLM Planner Agent execution failed: {str(e)}"
+        print(f"❌ {error_msg}")
+        return {
+            "current_step": "error",
+            "errors": [error_msg]
+        }
+
+
 def create_workflow() -> StateGraph:
-    """Create the LangGraph workflow"""
-    print("🔧 Creating LangGraph workflow...")
+    """Create the simplified LangGraph workflow with LLM Planner Agent"""
+    print("🔧 Creating LLM Planner Agent workflow...")
     
     # Create the workflow graph
     workflow = StateGraph(WorkflowState)
     
-    # Add nodes
-    workflow.add_node("document_parser", document_parser_node)
-    workflow.add_node("report_analyzer", report_analyzer_node)
-    workflow.add_node("upload_planner", upload_planner_node)
-    workflow.add_node("gdrive_authenticator", gdrive_authenticator_node)
-    workflow.add_node("folder_manager", folder_manager_node)
-    workflow.add_node("file_uploader", file_uploader_node)
-    workflow.add_node("upload_validator", upload_validator_node)
+    # Add the single planner agent node
+    workflow.add_node("planner_agent", planner_agent_node)
     
-    # Define the workflow edges
-    workflow.set_entry_point("document_parser")
+    # Define the workflow
+    workflow.set_entry_point("planner_agent")
+    workflow.add_edge("planner_agent", END)
     
-    workflow.add_edge("document_parser", "report_analyzer")
-    workflow.add_edge("report_analyzer", "upload_planner")
-    workflow.add_edge("upload_planner", "gdrive_authenticator")
-    workflow.add_edge("gdrive_authenticator", "folder_manager")
-    workflow.add_edge("folder_manager", "file_uploader")
-    workflow.add_edge("file_uploader", "upload_validator")
-    workflow.add_edge("upload_validator", END)
-    
-    # Compile the workflow (without checkpointer for simplicity)
+    # Compile the workflow
     app = workflow.compile()
     
-    print("✅ Workflow created successfully")
+    print("✅ LLM Planner Agent workflow created successfully")
     return app
 
 
@@ -100,8 +120,8 @@ def run_workflow(config: Dict[str, Any]) -> Dict[str, Any]:
 
 def main():
     """Main entry point"""
-    print("🎯 LangGraph Google Drive Upload Workflow")
-    print("=" * 50)
+    print("🎯 LLM Planner Agent Google Drive Upload Workflow")
+    print("=" * 60)
     
     # Load configuration
     try:

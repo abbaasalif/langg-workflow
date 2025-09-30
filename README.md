@@ -1,15 +1,18 @@
-# LangGraph Google Drive Upload Workflow
+# LLM Planner Agent Google Drive Upload Workflow
 
-A sophisticated LangGraph workflow that automatically uploads reports to Google Drive based on rules defined in a process document. The workflow uses OAuth2 authentication and intelligently organizes files into appropriate folders.
+A sophisticated LangGraph workflow powered by an LLM Planner Agent that automatically uploads reports to Google Drive. The LLM agent analyzes process documents, plans the workflow, and executes actions using function calling capabilities.
 
 ## 🚀 Features
 
-- **Intelligent File Organization**: Automatically categorizes files based on rules in a process document
+- **🧠 LLM Planner Agent**: Uses OpenAI GPT-4 with function calling to intelligently plan and execute the entire workflow
+- **Function Calling Architecture**: LLM agent calls specific functions to read documents, scan files, authenticate, create folders, and upload files
+- **Intelligent Planning**: Analyzes process documents and creates dynamic execution plans based on content
 - **OAuth2 Authentication**: Secure Google Drive authentication with automatic token refresh
-- **LangGraph Workflow**: Robust workflow management with error handling and state tracking
+- **LangGraph Workflow**: Simplified workflow with a single planner agent node
 - **Flexible Rules**: Define custom folder organization rules in a PDF process document
 - **Progress Tracking**: Real-time status updates and comprehensive logging
-- **Error Recovery**: Automatic retry mechanisms and detailed error reporting
+- **Error Recovery**: LLM agent handles errors intelligently and adapts the plan
+- **Smart Validation**: LLM-powered upload validation and performance analysis
 
 ## 📁 Project Structure
 
@@ -20,7 +23,8 @@ langgraph_gdrive_upload/
 ├── environment.yml         # Conda environment specification
 ├── workflow/
 │   ├── __init__.py
-│   ├── nodes.py           # LangGraph workflow nodes
+│   ├── planner_agent.py   # LLM Planner Agent with function calling
+│   ├── tools.py           # Function tools for the LLM to call
 │   ├── state.py           # State management
 │   └── utils.py           # Helper functions
 ├── auth/
@@ -48,8 +52,20 @@ conda env create -f environment.yml
 conda activate langgraph-gdrive-upload
 ```
 
-### 2. Google Drive API Setup
+### 2. API Setup
 
+#### OpenAI API Setup
+1. **Get OpenAI API Key**
+   - Visit [OpenAI Platform](https://platform.openai.com/)
+   - Create an account or sign in
+   - Go to "API Keys" section
+   - Create a new API key
+
+2. **Add API Key to Environment**
+   - Copy `env.example` to `.env`
+   - Add your OpenAI API key: `OPENAI_API_KEY=your_key_here`
+
+#### Google Drive API Setup
 1. **Go to Google Cloud Console**
    - Visit [Google Cloud Console](https://console.cloud.google.com/)
    - Create a new project or select an existing one
@@ -81,15 +97,17 @@ python main.py
 
 ## 📋 Workflow Process
 
-The workflow follows these steps:
+The LLM Planner Agent workflow follows this intelligent process:
 
-1. **Document Parser**: Extracts folder organization rules from the process document PDF
-2. **Report Analyzer**: Scans the reports directory and extracts file metadata
-3. **Upload Planner**: Creates an upload plan based on the rules and file analysis
-4. **Google Drive Authenticator**: Handles OAuth2 authentication
-5. **Folder Manager**: Creates necessary folders in Google Drive
-6. **File Uploader**: Uploads files to their designated folders
-7. **Upload Validator**: Validates uploads and generates summary report
+1. **🧠 LLM Planner Agent**: Receives the task to upload files to Google Drive
+2. **📄 Function Call - read_process_document**: Reads and analyzes the process document to understand organization rules
+3. **📁 Function Call - scan_reports_directory**: Scans the reports directory and gets file information
+4. **🔐 Function Call - authenticate_google_drive**: Sets up Google Drive authentication
+5. **📂 Function Call - create_folder**: Creates necessary folders in Google Drive based on the rules
+6. **📤 Function Call - upload_file**: Uploads files to their designated folders (called for each file)
+7. **📊 Function Call - get_upload_summary**: Gets final results and summary
+
+The LLM agent intelligently decides the order of operations, handles errors, and adapts the plan based on the process document content and file analysis.
 
 ## 📄 Process Document Rules
 
@@ -202,9 +220,27 @@ For issues and questions:
 ## 🔄 Workflow Diagram
 
 ```
-[Document Parser] → [Report Analyzer] → [Upload Planner]
-                                                      ↓
-[Upload Validator] ← [File Uploader] ← [Folder Manager] ← [Google Drive Authenticator]
+[🧠 LLM Planner Agent]
+        ↓
+[Function Calling Loop]
+        ↓
+┌─────────────────────────────────────────────────────────────┐
+│  📄 read_process_document()                                 │
+│  📁 scan_reports_directory()                                │
+│  🔐 authenticate_google_drive()                             │
+│  📂 create_folder() (called multiple times)                │
+│  📤 upload_file() (called for each file)                   │
+│  📊 get_upload_summary()                                    │
+└─────────────────────────────────────────────────────────────┘
+        ↓
+[✅ Workflow Complete]
 ```
 
-The workflow uses LangGraph's state management to pass data between nodes and handle errors gracefully.
+The LLM Planner Agent uses OpenAI GPT-4 with function calling to:
+- **Intelligent Planning**: Analyzes the process document and creates a dynamic execution plan
+- **Function Orchestration**: Calls the appropriate functions in the right order
+- **Error Handling**: Adapts the plan when functions fail or return errors
+- **Context Awareness**: Maintains conversation context to make informed decisions
+- **Flexible Execution**: Can handle different document types and file structures
+
+The workflow uses a single LangGraph node that contains the LLM agent, which then calls functions to execute the actual work.
